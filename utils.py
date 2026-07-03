@@ -214,7 +214,7 @@ def preprocess_base(pil_image: Image.Image) -> np.ndarray:
     return a float32 numpy array scaled to [0, 1], shape (224, 224, 3).
     """
     resized = pil_image.resize((IMG_SIZE, IMG_SIZE), Image.BILINEAR)
-    arr = np.asarray(resized).astype("float32") / 255.0
+    arr = np.asarray(resized).astype("float32")
     return arr
 
 
@@ -222,27 +222,21 @@ def preprocess_base(pil_image: Image.Image) -> np.ndarray:
 # Test-Time Augmentation (TTA)
 # --------------------------------------------------------------------------
 
-def _center_crop_view(pil_image: Image.Image, flip: bool = False) -> np.ndarray:
-    """
-    Center-crop TTA view:
-        1. Resize original image to 256x256
-        2. Center-crop to 224x224
-        3. Optionally apply a horizontal flip
-    """
-    resized = pil_image.resize((CROP_RESIZE_SIZE, CROP_RESIZE_SIZE), Image.BILINEAR)
+def _center_crop_view(pil_image, flip=False):
 
-    left = (CROP_RESIZE_SIZE - IMG_SIZE) // 2
-    top = (CROP_RESIZE_SIZE - IMG_SIZE) // 2
-    right = left + IMG_SIZE
-    bottom = top + IMG_SIZE
+    resized = pil_image.resize((256,256), Image.BILINEAR)
+
+    left = (256-224)//2
+    top = (256-224)//2
+    right = left + 224
+    bottom = top + 224
 
     cropped = resized.crop((left, top, right, bottom))
 
     if flip:
         cropped = cropped.transpose(Image.FLIP_LEFT_RIGHT)
 
-    arr = np.asarray(cropped).astype("float32") / 255.0
-    return arr
+    return np.asarray(cropped).astype("float32")r
 
 
 def generate_tta_views(pil_image: Image.Image) -> List[np.ndarray]:
@@ -264,31 +258,31 @@ def generate_tta_views(pil_image: Image.Image) -> List[np.ndarray]:
     views = []
 
     # 1. Original
-    views.append(np.asarray(base).astype("float32") / 255.0)
+    views.append(np.asarray(base).astype("float32")
 
     # 2. Horizontal flip
     views.append(
-        np.asarray(base.transpose(Image.FLIP_LEFT_RIGHT)).astype("float32") / 255.0
+        np.asarray(base.transpose(Image.FLIP_LEFT_RIGHT)).astype("float32")
     )
 
     # 3. Vertical flip
     views.append(
-        np.asarray(base.transpose(Image.FLIP_TOP_BOTTOM)).astype("float32") / 255.0
+        np.asarray(base.transpose(Image.FLIP_TOP_BOTTOM)).astype("float32")
     )
 
     # 4. Rotate 90
     views.append(
-        np.asarray(base.rotate(90, expand=False)).astype("float32") / 255.0
+        np.asarray(base.rotate(90, expand=False)).astype("float32")
     )
 
     # 5. Rotate 180
     views.append(
-        np.asarray(base.rotate(180, expand=False)).astype("float32") / 255.0
+        np.asarray(base.rotate(180, expand=False)).astype("float32")
     )
 
     # 6. Rotate 270
     views.append(
-        np.asarray(base.rotate(270, expand=False)).astype("float32") / 255.0
+        np.asarray(base.rotate(270, expand=False)).astype("float32")
     )
 
     # 7. Center crop (resize to 256 -> crop to 224)
