@@ -258,7 +258,7 @@ def generate_tta_views(pil_image: Image.Image) -> List[np.ndarray]:
     views = []
 
     # 1. Original
-    views.append(np.asarray(base).astype("float32")
+    views.append(np.asarray(base).astype("float32"))
 
     # 2. Horizontal flip
     views.append(
