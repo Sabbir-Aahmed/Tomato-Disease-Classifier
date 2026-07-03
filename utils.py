@@ -236,7 +236,7 @@ def _center_crop_view(pil_image, flip=False):
     if flip:
         cropped = cropped.transpose(Image.FLIP_LEFT_RIGHT)
 
-    return np.asarray(cropped).astype("float32")r
+    return np.asarray(cropped).astype("float32")
 
 
 def generate_tta_views(pil_image: Image.Image) -> List[np.ndarray]:
