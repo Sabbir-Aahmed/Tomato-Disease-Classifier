@@ -80,14 +80,14 @@ MODEL_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "models")
 MODEL_PATHS = {
     "mobilenetv3": os.path.join(MODEL_DIR, "mobilenetv3.keras"),
     #"convnext_tiny": os.path.join(MODEL_DIR, "convnext_tiny.keras"),
-    "efficientnetv2s": os.path.join(MODEL_DIR, "efficientnetv2s.keras"),
+    #"efficientnetv2s": os.path.join(MODEL_DIR, "efficientnetv2s.keras"),
 }
 
 # Fixed ensemble weights, as specified by the thesis methodology.
 ENSEMBLE_WEIGHTS = {
     #"convnext_tiny": 0.40,
     "mobilenetv3": 0.20,
-    "efficientnetv2s": 0.40,
+    #"efficientnetv2s": 0.40,
 }
 
 
